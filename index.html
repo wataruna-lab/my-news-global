@@ -287,9 +287,42 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 11.5px;
       color: var(--text-muted);
-      padding: 2px 4px 6px;
+      padding: 2px 4px 7px;
+    }
+
+    .status-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .action-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .action-mini:active {
+      opacity: 0.7;
+    }
+
+    .action-mini.accent {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .feed-list {
@@ -498,6 +531,10 @@
     }
 
     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
       padding: 8px 13px;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -563,7 +600,10 @@
   <main class="main">
     <div class="status-line">
       <span id="countLabel"></span>
-      <span id="hintLabel">タップで原文を開く（Chrome翻訳対応）</span>
+      <div class="status-actions">
+        <button class="action-mini" id="reloadBtn" type="button" title="最新のnews.jsonを再読み込み">↻ 再読込</button>
+        <a class="action-mini accent" href="https://github.com/wataruna-lab/my-news-global/actions/workflows/main.yml" target="_blank" rel="noopener noreferrer" title="GitHub Actionsのワークフロー画面を開く">⚡ 手動更新</a>
+      </div>
     </div>
     <div class="feed-list" id="feedList">
       <div class="empty-state">ニュースを読み込んでいます...</div>
@@ -574,8 +614,18 @@
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-head">
-        <span class="modal-title" id="modalTitle">設定</span>
+        <span class="modal-title" id="modalTitle">設定・管理</span>
         <button class="icon-btn" id="closeModalBtn" aria-label="閉じる">✕</button>
+      </div>
+
+      <div class="setting-block">
+        <div class="setting-label">GitHub ショートカット</div>
+        <div class="setting-help">手動取得（Run workflow）や媒体リストの編集画面へ直接移動できます。</div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/wataruna-lab/my-news-global/actions/workflows/main.yml" target="_blank" rel="noopener noreferrer">⚡ Actionsで手動更新</a>
+          <a class="btn" href="https://github.com/wataruna-lab/my-news-global/blob/main/sources.json" target="_blank" rel="noopener noreferrer">📝 sources.json</a>
+          <a class="btn" href="https://github.com/wataruna-lab/my-news-global" target="_blank" rel="noopener noreferrer">📂 リポジトリ</a>
+        </div>
       </div>
 
       <div class="setting-block">
@@ -643,6 +693,7 @@
         unreadToggle: document.getElementById("unreadToggle"),
         chipsBar: document.getElementById("chipsBar"),
         countLabel: document.getElementById("countLabel"),
+        reloadBtn: document.getElementById("reloadBtn"),
         feedList: document.getElementById("feedList"),
         loadMoreBtn: document.getElementById("loadMoreBtn"),
         modalBackdrop: document.getElementById("modalBackdrop"),
@@ -791,7 +842,7 @@
 
         els.countLabel.textContent =
           state.category === "all"
-            ? `${total}件（日本発英字紙は別タブ）`
+            ? `${total}件（日本発は別タブ）`
             : `${total}件`;
 
         if (!shown.length) {
@@ -865,11 +916,46 @@
         els.statsInfo.textContent = `保存記事: ${all.length}件 / 日本語訳済: ${jaCount}件 / 既読数: ${state.readIds.size}件`;
       }
 
+      async function loadNews(isManualReload = false) {
+        if (isManualReload) {
+          els.reloadBtn.textContent = "読込中...";
+          els.reloadBtn.disabled = true;
+        }
+        try {
+          const res = await fetch(`./news.json?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          state.data = await res.json();
+          state.sourceMap = Object.fromEntries((state.data.sources || []).map((s) => [s.id, s]));
+          els.updatedLabel.textContent = formatUpdatedAt(state.data.updatedAt);
+          renderTabs();
+          renderChips();
+          renderFeed();
+        } catch (err) {
+          if (!state.data) {
+            els.updatedLabel.textContent = "未取得";
+            els.feedList.innerHTML = `<div class="empty-state">
+              <strong>news.json がまだありません</strong><br><br>
+              右上の <strong>⚡ 手動更新</strong> から<br>
+              「Run workflow」を実行してください。
+            </div>`;
+          }
+        } finally {
+          if (isManualReload) {
+            els.reloadBtn.textContent = "↻ 再読込";
+            els.reloadBtn.disabled = false;
+          }
+        }
+      }
+
       function bindEvents() {
         els.themeBtn.addEventListener("click", () => {
           state.theme = state.theme === "dark" ? "light" : "dark";
           localStorage.setItem(LS_KEYS.theme, state.theme);
           applyTheme();
+        });
+
+        els.reloadBtn.addEventListener("click", () => {
+          loadNews(true);
         });
 
         els.tabsBar.addEventListener("click", (e) => {
@@ -989,31 +1075,10 @@
         });
       }
 
-      async function init() {
-        applyTheme();
-        syncControlButtons();
-        bindEvents();
-
-        try {
-          const res = await fetch(`./news.json?t=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          state.data = await res.json();
-          state.sourceMap = Object.fromEntries((state.data.sources || []).map((s) => [s.id, s]));
-          els.updatedLabel.textContent = formatUpdatedAt(state.data.updatedAt);
-          renderTabs();
-          renderChips();
-          renderFeed();
-        } catch (err) {
-          els.updatedLabel.textContent = "未取得";
-          els.feedList.innerHTML = `<div class="empty-state">
-            <strong>news.json がまだありません</strong><br><br>
-            GitHubリポジトリの <strong>Actions</strong> タブから<br>
-            「Update Global News Feed」を手動実行してください。
-          </div>`;
-        }
-      }
-
-      init();
+      applyTheme();
+      syncControlButtons();
+      bindEvents();
+      loadNews(false);
     })();
   </script>
 </body>
