@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>My News Global — 海外メディアの日本報道</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-sub: #f8fafc;
+      --text: #111827;
+      --text-sub: #4b5563;
+      --text-muted: #9ca3af;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --chip-bg: #f1f5f9;
+      --chip-text: #475569;
+      --read-text: #9ca3af;
+      --danger: #dc2626;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-sub: #1a2333;
+      --text: #f1f5f9;
+      --text-sub: #94a3b8;
+      --text-muted: #64748b;
+      --border: #232f43;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --chip-bg: #1e293b;
+      --chip-text: #cbd5e1;
+      --read-text: #64748b;
+      --danger: #f87171;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 15px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .header-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sister-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid transparent;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .tabs-bar {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 8px;
+      border-top: 1px solid var(--border);
+    }
+    .tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .controls-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 8px 12px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quick-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .mini-toggles {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .toggle-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .toggle-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .chips-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .chips-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .chip.off {
+      opacity: 0.42;
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      text-decoration: line-through;
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .main {
+      max-width: 820px;
+      margin: 0 auto 48px;
+      padding: 0 10px;
+    }
+
+    .status-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 2px 4px 6px;
+    }
+
+    .feed-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .article-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-row:last-child {
+      border-bottom: none;
+    }
+
+    .article-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .article-link {
+      display: block;
+    }
+
+    .headline-main {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .headline-sub {
+      margin-top: 3px;
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--text-sub);
+      word-break: break-word;
+    }
+
+    .article-row.is-read .headline-main {
+      color: var(--read-text);
+      font-weight: 500;
+    }
+
+    .article-row.is-read .headline-sub {
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+
+    .article-meta {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .src-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .src-bar {
+      width: 3px;
+      height: 11px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .jp-note {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--chip-bg);
+      color: var(--text-muted);
+    }
+
+    .article-thumb {
+      width: 78px;
+      height: 58px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+    }
+
+    .article-row.is-read .article-thumb {
+      opacity: 0.55;
+    }
+
+    .empty-state {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 14px;
+    }
+
+    .load-more-btn {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 16px 16px 0 0;
+      padding: 18px 16px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+      .modal {
+        border-radius: 14px;
+        border: 1px solid var(--border);
+      }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .setting-block {
+      margin-bottom: 16px;
+    }
+
+    .setting-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .setting-help {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    textarea.ng-input {
+      width: 100%;
+      min-height: 90px;
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: var(--danger);
+      background: transparent;
+    }
+  </style>
+</head>
+<body>
+  <header class="header-wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-title">🌍 Global News</span>
+        <span class="brand-meta" id="updatedLabel">読込中...</span>
+      </div>
+      <div class="top-actions">
+        <a class="sister-btn" href="https://wataruna-lab.github.io/my-news/" title="国内ニュース版へ移動">🇯🇵 国内版</a>
+        <button class="icon-btn" id="themeBtn" aria-label="ダークモード切替">🌙</button>
+        <button class="icon-btn" id="settingsBtn" aria-label="設定">⚙️</button>
+      </div>
+    </div>
+    <nav class="tabs-bar" id="tabsBar" aria-label="カテゴリ"></nav>
+  </header>
+
+  <section class="controls-wrap">
+    <div class="quick-row">
+      <div class="seg-group" id="langGroup" role="group" aria-label="言語表示">
+        <button class="seg-btn" data-lang="both">日＋原</button>
+        <button class="seg-btn" data-lang="ja">日本語</button>
+        <button class="seg-btn" data-lang="en">原文</button>
+      </div>
+
+      <div class="seg-group" id="periodGroup" role="group" aria-label="表示期間">
+        <button class="seg-btn" data-hours="24">24h</button>
+        <button class="seg-btn" data-hours="72">3日</button>
+        <button class="seg-btn" data-hours="168">7日</button>
+      </div>
+
+      <div class="mini-toggles">
+        <button class="toggle-pill" id="thumbToggle">画像</button>
+        <button class="toggle-pill" id="unreadToggle">未読</button>
+      </div>
+    </div>
+
+    <div class="chips-bar" id="chipsBar" aria-label="媒体フィルタ"></div>
+  </section>
+
+  <main class="main">
+    <div class="status-line">
+      <span id="countLabel"></span>
+      <span id="hintLabel">タップで原文を開く（Chrome翻訳対応）</span>
+    </div>
+    <div class="feed-list" id="feedList">
+      <div class="empty-state">ニュースを読み込んでいます...</div>
+    </div>
+    <button class="load-more-btn" id="loadMoreBtn" style="display:none;">もっと見る</button>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <span class="modal-title" id="modalTitle">設定</span>
+        <button class="icon-btn" id="closeModalBtn" aria-label="閉じる">✕</button>
+      </div>
+
+      <div class="setting-block">
+        <label class="setting-label" for="ngWordsInput">NGワード（日本語訳・原文の両方に適用）</label>
+        <div class="setting-help">改行またはカンマ区切りで入力。大文字小文字は区別しません。</div>
+        <textarea class="ng-input" id="ngWordsInput" placeholder="例:&#10;Ohtani&#10;anime&#10;大谷"></textarea>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-primary" id="saveNgBtn">NGワードを保存</button>
+        </div>
+      </div>
+
+      <div class="setting-block">
+        <div class="setting-label">データ・表示リセット</div>
+        <div class="btn-row">
+          <button class="btn" id="resetChipsBtn">全媒体をONに戻す</button>
+          <button class="btn btn-danger" id="clearReadBtn">既読履歴をクリア</button>
+        </div>
+      </div>
+
+      <div class="setting-block" style="margin-bottom:0;">
+        <div class="setting-help" id="statsInfo"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const LS_KEYS = {
+        theme: "mng_theme_v1",
+        category: "mng_category_v1",
+        langMode: "mng_lang_mode_v1",
+        periodHours: "mng_period_hours_v1",
+        showThumb: "mng_show_thumb_v1",
+        unreadOnly: "mng_unread_only_v1",
+        disabledSources: "mng_disabled_sources_v1",
+        readIds: "mng_read_ids_v1",
+        ngWords: "mng_ng_words_v1",
+      };
+
+      const PAGE_SIZE = 60;
+
+      const state = {
+        data: null,
+        sourceMap: {},
+        theme: localStorage.getItem(LS_KEYS.theme) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+        category: localStorage.getItem(LS_KEYS.category) || "all",
+        langMode: localStorage.getItem(LS_KEYS.langMode) || "both",
+        periodHours: Number(localStorage.getItem(LS_KEYS.periodHours) || 72),
+        showThumb: localStorage.getItem(LS_KEYS.showThumb) !== "0",
+        unreadOnly: localStorage.getItem(LS_KEYS.unreadOnly) === "1",
+        disabledSources: new Set(safeJsonParse(localStorage.getItem(LS_KEYS.disabledSources), [])),
+        readIds: new Set(safeJsonParse(localStorage.getItem(LS_KEYS.readIds), [])),
+        ngWords: safeJsonParse(localStorage.getItem(LS_KEYS.ngWords), []),
+        visibleLimit: PAGE_SIZE,
+      };
+
+      const els = {
+        updatedLabel: document.getElementById("updatedLabel"),
+        themeBtn: document.getElementById("themeBtn"),
+        settingsBtn: document.getElementById("settingsBtn"),
+        tabsBar: document.getElementById("tabsBar"),
+        langGroup: document.getElementById("langGroup"),
+        periodGroup: document.getElementById("periodGroup"),
+        thumbToggle: document.getElementById("thumbToggle"),
+        unreadToggle: document.getElementById("unreadToggle"),
+        chipsBar: document.getElementById("chipsBar"),
+        countLabel: document.getElementById("countLabel"),
+        feedList: document.getElementById("feedList"),
+        loadMoreBtn: document.getElementById("loadMoreBtn"),
+        modalBackdrop: document.getElementById("modalBackdrop"),
+        closeModalBtn: document.getElementById("closeModalBtn"),
+        ngWordsInput: document.getElementById("ngWordsInput"),
+        saveNgBtn: document.getElementById("saveNgBtn"),
+        resetChipsBtn: document.getElementById("resetChipsBtn"),
+        clearReadBtn: document.getElementById("clearReadBtn"),
+        statsInfo: document.getElementById("statsInfo"),
+      };
+
+      function safeJsonParse(str, fallback) {
+        if (!str) return fallback;
+        try {
+          return JSON.parse(str);
+        } catch {
+          return fallback;
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeUrl(url) {
+        return /^https?:\/\//i.test(url || "") ? url : "#";
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        els.themeBtn.textContent = state.theme === "dark" ? "☀️" : "🌙";
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", state.theme === "dark" ? "#0b0f17" : "#ffffff");
+      }
+
+      function saveReadIds() {
+        const arr = Array.from(state.readIds);
+        const trimmed = arr.slice(-1500);
+        state.readIds = new Set(trimmed);
+        localStorage.setItem(LS_KEYS.readIds, JSON.stringify(trimmed));
+      }
+
+      function formatRelativeTime(isoStr) {
+        const dt = new Date(isoStr);
+        if (Number.isNaN(dt.getTime())) return "";
+        const diffMin = Math.floor((Date.now() - dt.getTime()) / 60000);
+        if (diffMin < 1) return "たった今";
+        if (diffMin < 60) return `${diffMin}分前`;
+        const diffHr = Math.floor(diffMin / 60);
+        if (diffHr < 24) return `${diffHr}時間前`;
+        const diffDay = Math.floor(diffHr / 24);
+        if (diffDay < 7) return `${diffDay}日前`;
+        return `${dt.getMonth() + 1}/${dt.getDate()}`;
+      }
+
+      function formatUpdatedAt(isoStr) {
+        const dt = new Date(isoStr);
+        if (Number.isNaN(dt.getTime())) return "";
+        const m = dt.getMonth() + 1;
+        const d = dt.getDate();
+        const hh = String(dt.getHours()).padStart(2, "0");
+        const mm = String(dt.getMinutes()).padStart(2, "0");
+        return `${m}/${d} ${hh}:${mm}更新`;
+      }
+
+      function syncControlButtons() {
+        els.langGroup.querySelectorAll(".seg-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.lang === state.langMode);
+        });
+        els.periodGroup.querySelectorAll(".seg-btn").forEach((btn) => {
+          btn.classList.toggle("active", Number(btn.dataset.hours) === state.periodHours);
+        });
+        els.thumbToggle.classList.toggle("active", state.showThumb);
+        els.unreadToggle.classList.toggle("active", state.unreadOnly);
+      }
+
+      function renderTabs() {
+        if (!state.data) return;
+        const cats = state.data.categories || [];
+        if (!cats.some((c) => c.id === state.category)) {
+          state.category = "all";
+        }
+        els.tabsBar.innerHTML = cats
+          .map(
+            (c) =>
+              `<button class="tab-btn ${c.id === state.category ? "active" : ""}" data-cat="${escapeHtml(c.id)}">${escapeHtml(c.name)}</button>`
+          )
+          .join("");
+      }
+
+      function getVisibleSourcesForCategory() {
+        if (!state.data) return [];
+        const sources = state.data.sources || [];
+        if (state.category === "all") {
+          return sources.filter((s) => !s.excludeFromAll);
+        }
+        return sources.filter((s) => s.category === state.category);
+      }
+
+      function renderChips() {
+        const list = getVisibleSourcesForCategory();
+        els.chipsBar.innerHTML = list
+          .map((s) => {
+            const off = state.disabledSources.has(s.id);
+            return `<button class="chip ${off ? "off" : ""}" data-sid="${escapeHtml(s.id)}">
+              <span class="chip-dot" style="background:${escapeHtml(s.color || "#64748b")}"></span>
+              <span>${escapeHtml(s.name)}</span>
+            </button>`;
+          })
+          .join("");
+      }
+
+      function matchesNgWord(article) {
+        if (!state.ngWords.length) return false;
+        const hay = `${article.title || ""} ${article.titleJa || ""}`.toLowerCase();
+        return state.ngWords.some((w) => w && hay.includes(w.toLowerCase()));
+      }
+
+      function getFilteredArticles() {
+        if (!state.data) return [];
+        const cutoffMs = Date.now() - state.periodHours * 3600 * 1000;
+        return (state.data.articles || []).filter((a) => {
+          if (state.category === "all") {
+            if (a.excludeFromAll) return false;
+          } else if (a.category !== state.category) {
+            return false;
+          }
+          if (state.disabledSources.has(a.sourceId)) return false;
+          if (state.unreadOnly && state.readIds.has(a.id)) return false;
+          const pubMs = Date.parse(a.publishedAt);
+          if (!Number.isNaN(pubMs) && pubMs < cutoffMs) return false;
+          if (matchesNgWord(a)) return false;
+          return true;
+        });
+      }
+
+      function renderFeed() {
+        const filtered = getFilteredArticles();
+        const total = filtered.length;
+        const shown = filtered.slice(0, state.visibleLimit);
+
+        els.countLabel.textContent =
+          state.category === "all"
+            ? `${total}件（日本発英字紙は別タブ）`
+            : `${total}件`;
+
+        if (!shown.length) {
+          els.feedList.innerHTML = `<div class="empty-state">条件に一致する記事がありません。<br>期間や媒体フィルタを見直してください。</div>`;
+          els.loadMoreBtn.style.display = "none";
+          return;
+        }
+
+        els.feedList.innerHTML = shown
+          .map((a) => {
+            const isRead = state.readIds.has(a.id);
+            const src = state.sourceMap[a.sourceId] || {};
+            const color = src.color || "#64748b";
+            const hasJa = Boolean(a.titleJa && a.titleJa.trim());
+
+            let mainText = a.title;
+            let subText = "";
+            if (state.langMode === "both") {
+              mainText = hasJa ? a.titleJa : a.title;
+              subText = hasJa ? a.title : "";
+            } else if (state.langMode === "ja") {
+              mainText = hasJa ? a.titleJa : a.title;
+              subText = "";
+            } else {
+              mainText = a.title;
+              subText = "";
+            }
+
+            const thumbHtml =
+              state.showThumb && a.thumbnail
+                ? `<img class="article-thumb" src="${escapeHtml(safeUrl(a.thumbnail))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />`
+                : "";
+
+            const untranslatedBadge =
+              !hasJa && state.langMode !== "en"
+                ? `<span class="jp-note">翻訳待ち</span>`
+                : "";
+
+            return `<article class="article-row ${isRead ? "is-read" : ""}" data-id="${escapeHtml(a.id)}">
+              <div class="article-body">
+                <a class="article-link" href="${escapeHtml(safeUrl(a.url))}" target="_blank" rel="noopener noreferrer" data-read-id="${escapeHtml(a.id)}">
+                  <div class="headline-main">${escapeHtml(mainText)}</div>
+                  ${subText ? `<div class="headline-sub">${escapeHtml(subText)}</div>` : ""}
+                </a>
+                <div class="article-meta">
+                  <span class="src-badge">
+                    <span class="src-bar" style="background:${escapeHtml(color)}"></span>
+                    ${escapeHtml(a.sourceName)}
+                  </span>
+                  <span>${escapeHtml(formatRelativeTime(a.publishedAt))}</span>
+                  ${untranslatedBadge}
+                </div>
+              </div>
+              ${thumbHtml}
+            </article>`;
+          })
+          .join("");
+
+        if (total > state.visibleLimit) {
+          els.loadMoreBtn.style.display = "block";
+          els.loadMoreBtn.textContent = `もっと見る（残り ${total - state.visibleLimit}件）`;
+        } else {
+          els.loadMoreBtn.style.display = "none";
+        }
+      }
+
+      function updateStatsText() {
+        if (!state.data) return;
+        const all = state.data.articles || [];
+        const jaCount = all.filter((a) => a.titleJa).length;
+        els.statsInfo.textContent = `保存記事: ${all.length}件 / 日本語訳済: ${jaCount}件 / 既読数: ${state.readIds.size}件`;
+      }
+
+      function bindEvents() {
+        els.themeBtn.addEventListener("click", () => {
+          state.theme = state.theme === "dark" ? "light" : "dark";
+          localStorage.setItem(LS_KEYS.theme, state.theme);
+          applyTheme();
+        });
+
+        els.tabsBar.addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (!btn) return;
+          state.category = btn.dataset.cat;
+          state.visibleLimit = PAGE_SIZE;
+          localStorage.setItem(LS_KEYS.category, state.category);
+          renderTabs();
+          renderChips();
+          renderFeed();
+        });
+
+        els.langGroup.addEventListener("click", (e) => {
+          const btn = e.target.closest(".seg-btn");
+          if (!btn) return;
+          state.langMode = btn.dataset.lang;
+          localStorage.setItem(LS_KEYS.langMode, state.langMode);
+          syncControlButtons();
+          renderFeed();
+        });
+
+        els.periodGroup.addEventListener("click", (e) => {
+          const btn = e.target.closest(".seg-btn");
+          if (!btn) return;
+          state.periodHours = Number(btn.dataset.hours);
+          state.visibleLimit = PAGE_SIZE;
+          localStorage.setItem(LS_KEYS.periodHours, String(state.periodHours));
+          syncControlButtons();
+          renderFeed();
+        });
+
+        els.thumbToggle.addEventListener("click", () => {
+          state.showThumb = !state.showThumb;
+          localStorage.setItem(LS_KEYS.showThumb, state.showThumb ? "1" : "0");
+          syncControlButtons();
+          renderFeed();
+        });
+
+        els.unreadToggle.addEventListener("click", () => {
+          state.unreadOnly = !state.unreadOnly;
+          state.visibleLimit = PAGE_SIZE;
+          localStorage.setItem(LS_KEYS.unreadOnly, state.unreadOnly ? "1" : "0");
+          syncControlButtons();
+          renderFeed();
+        });
+
+        els.chipsBar.addEventListener("click", (e) => {
+          const chip = e.target.closest(".chip");
+          if (!chip) return;
+          const sid = chip.dataset.sid;
+          if (state.disabledSources.has(sid)) {
+            state.disabledSources.delete(sid);
+          } else {
+            state.disabledSources.add(sid);
+          }
+          localStorage.setItem(LS_KEYS.disabledSources, JSON.stringify(Array.from(state.disabledSources)));
+          state.visibleLimit = PAGE_SIZE;
+          renderChips();
+          renderFeed();
+        });
+
+        els.feedList.addEventListener("click", (e) => {
+          const link = e.target.closest("a[data-read-id]");
+          if (!link) return;
+          const id = link.dataset.readId;
+          if (!state.readIds.has(id)) {
+            state.readIds.add(id);
+            saveReadIds();
+            const row = link.closest(".article-row");
+            if (row) row.classList.add("is-read");
+          }
+        });
+
+        els.loadMoreBtn.addEventListener("click", () => {
+          state.visibleLimit += PAGE_SIZE;
+          renderFeed();
+        });
+
+        els.settingsBtn.addEventListener("click", () => {
+          els.ngWordsInput.value = state.ngWords.join("\n");
+          updateStatsText();
+          els.modalBackdrop.classList.add("open");
+        });
+
+        const closeModal = () => els.modalBackdrop.classList.remove("open");
+        els.closeModalBtn.addEventListener("click", closeModal);
+        els.modalBackdrop.addEventListener("click", (e) => {
+          if (e.target === els.modalBackdrop) closeModal();
+        });
+
+        els.saveNgBtn.addEventListener("click", () => {
+          const words = els.ngWordsInput.value
+            .split(/[\n,、]+/)
+            .map((w) => w.trim())
+            .filter(Boolean);
+          state.ngWords = Array.from(new Set(words));
+          localStorage.setItem(LS_KEYS.ngWords, JSON.stringify(state.ngWords));
+          closeModal();
+          renderFeed();
+        });
+
+        els.resetChipsBtn.addEventListener("click", () => {
+          state.disabledSources.clear();
+          localStorage.setItem(LS_KEYS.disabledSources, "[]");
+          renderChips();
+          renderFeed();
+          closeModal();
+        });
+
+        els.clearReadBtn.addEventListener("click", () => {
+          state.readIds.clear();
+          localStorage.setItem(LS_KEYS.readIds, "[]");
+          renderFeed();
+          updateStatsText();
+          closeModal();
+        });
+      }
+
+      async function init() {
+        applyTheme();
+        syncControlButtons();
+        bindEvents();
+
+        try {
+          const res = await fetch(`./news.json?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          state.data = await res.json();
+          state.sourceMap = Object.fromEntries((state.data.sources || []).map((s) => [s.id, s]));
+          els.updatedLabel.textContent = formatUpdatedAt(state.data.updatedAt);
+          renderTabs();
+          renderChips();
+          renderFeed();
+        } catch (err) {
+          els.updatedLabel.textContent = "未取得";
+          els.feedList.innerHTML = `<div class="empty-state">
+            <strong>news.json がまだありません</strong><br><br>
+            GitHubリポジトリの <strong>Actions</strong> タブから<br>
+            「Update Global News Feed」を手動実行してください。
+          </div>`;
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

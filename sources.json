@@ -1,0 +1,227 @@
+{
+  "categories": [
+    {
+      "id": "all",
+      "name": "すべて"
+    },
+    {
+      "id": "us",
+      "name": "アメリカ"
+    },
+    {
+      "id": "eu",
+      "name": "ヨーロッパ"
+    },
+    {
+      "id": "apac",
+      "name": "アジア・中東・豪"
+    },
+    {
+      "id": "jp_en",
+      "name": "日本発(英字)"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ap",
+      "name": "AP News",
+      "category": "us",
+      "color": "#e11d48",
+      "domains": [
+        "apnews.com"
+      ],
+      "query": "site:apnews.com (intitle:Japan OR intitle:Japanese OR intitle:Tokyo)",
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en"
+    },
+    {
+      "id": "cnn",
+      "name": "CNN",
+      "category": "us",
+      "color": "#cc0000",
+      "domains": [
+        "cnn.com",
+        "edition.cnn.com"
+      ],
+      "query": "site:cnn.com (intitle:Japan OR intitle:Japanese OR intitle:Tokyo)",
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en"
+    },
+    {
+      "id": "cnbc",
+      "name": "CNBC",
+      "category": "us",
+      "color": "#005594",
+      "domains": [
+        "cnbc.com"
+      ],
+      "query": "site:cnbc.com (intitle:Japan OR intitle:Japanese OR intitle:Tokyo OR intitle:Yen OR intitle:BOJ OR intitle:Nikkei)",
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en"
+    },
+    {
+      "id": "npr",
+      "name": "NPR",
+      "category": "us",
+      "color": "#2563eb",
+      "domains": [
+        "npr.org"
+      ],
+      "query": "site:npr.org (intitle:Japan OR intitle:Japanese OR intitle:Tokyo)",
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en"
+    },
+    {
+      "id": "bbc",
+      "name": "BBC News",
+      "category": "eu",
+      "color": "#bb1919",
+      "domains": [
+        "bbc.com",
+        "bbc.co.uk"
+      ],
+      "query": "(site:bbc.com OR site:bbc.co.uk) (intitle:Japan OR intitle:Japanese OR intitle:Tokyo)",
+      "hl": "en-GB",
+      "gl": "GB",
+      "ceid": "GB:en"
+    },
+    {
+      "id": "guardian",
+      "name": "The Guardian",
+      "category": "eu",
+      "color": "#052962",
+      "domains": [
+        "theguardian.com"
+      ],
+      "query": "site:theguardian.com (intitle:Japan OR intitle:Japanese OR intitle:Tokyo)",
+      "hl": "en-GB",
+      "gl": "GB",
+      "ceid": "GB:en"
+    },
+    {
+      "id": "france24",
+      "name": "France 24",
+      "category": "eu",
+      "color": "#00a7e3",
+      "domains": [
+        "france24.com"
+      ],
+      "query": "site:france24.com/en (intitle:Japan OR intitle:Japanese OR intitle:Tokyo)",
+      "hl": "en-GB",
+      "gl": "GB",
+      "ceid": "GB:en"
+    },
+    {
+      "id": "dw",
+      "name": "DW",
+      "category": "eu",
+      "color": "#0074b7",
+      "domains": [
+        "dw.com"
+      ],
+      "query": "site:dw.com/en (intitle:Japan OR intitle:Japanese OR intitle:Tokyo)",
+      "hl": "en-GB",
+      "gl": "GB",
+      "ceid": "GB:en"
+    },
+    {
+      "id": "cna",
+      "name": "CNA",
+      "category": "apac",
+      "color": "#d9232e",
+      "domains": [
+        "channelnewsasia.com"
+      ],
+      "query": "site:channelnewsasia.com (intitle:Japan OR intitle:Japanese OR intitle:Tokyo)",
+      "hl": "en-SG",
+      "gl": "SG",
+      "ceid": "SG:en"
+    },
+    {
+      "id": "abc_au",
+      "name": "ABC News (豪)",
+      "category": "apac",
+      "color": "#0f766e",
+      "domains": [
+        "abc.net.au"
+      ],
+      "query": "site:abc.net.au/news (intitle:Japan OR intitle:Japanese OR intitle:Tokyo)",
+      "hl": "en-AU",
+      "gl": "AU",
+      "ceid": "AU:en"
+    },
+    {
+      "id": "yonhap",
+      "name": "Yonhap (韓)",
+      "category": "apac",
+      "color": "#1d4ed8",
+      "domains": [
+        "en.yna.co.kr",
+        "yna.co.kr"
+      ],
+      "query": "site:en.yna.co.kr (intitle:Japan OR intitle:Japanese OR intitle:Tokyo)",
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en"
+    },
+    {
+      "id": "focustaiwan",
+      "name": "Focus Taiwan",
+      "category": "apac",
+      "color": "#0284c7",
+      "domains": [
+        "focustaiwan.tw"
+      ],
+      "query": "site:focustaiwan.tw (intitle:Japan OR intitle:Japanese OR intitle:Tokyo)",
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en"
+    },
+    {
+      "id": "aljazeera",
+      "name": "Al Jazeera",
+      "category": "apac",
+      "color": "#d97706",
+      "domains": [
+        "aljazeera.com"
+      ],
+      "query": "site:aljazeera.com (intitle:Japan OR intitle:Japanese OR intitle:Tokyo)",
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en"
+    },
+    {
+      "id": "japantimes",
+      "name": "Japan Times",
+      "category": "jp_en",
+      "color": "#475569",
+      "domains": [
+        "japantimes.co.jp"
+      ],
+      "query": "site:japantimes.co.jp (intitle:Japan OR intitle:Japanese OR intitle:Tokyo)",
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en",
+      "excludeFromAll": true
+    },
+    {
+      "id": "nikkeiasia",
+      "name": "Nikkei Asia",
+      "category": "jp_en",
+      "color": "#334155",
+      "domains": [
+        "asia.nikkei.com",
+        "nikkei.com"
+      ],
+      "query": "site:asia.nikkei.com (intitle:Japan OR intitle:Japanese OR intitle:Tokyo OR intitle:Yen OR intitle:BOJ)",
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en",
+      "excludeFromAll": true
+    }
+  ]
+}
